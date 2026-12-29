@@ -63,17 +63,33 @@ button { cursor: pointer; }
 }
 
 .brand-mark {
-  display: grid;
-  place-items: center;
-  width: 31px;
-  height: 31px;
-  border-radius: 50%;
-  border: 2px solid var(--text);
-  background: var(--surface-strong);
-  color: var(--text);
-  letter-spacing: 0;
-  box-shadow: none;
+  width: 25px;
+  height: 25px;
+  flex: 0 0 auto;
 }
+
+.mark-outline {
+  fill: none;
+  stroke: var(--accent);
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.mark-five {
+  fill: var(--accent);
+  font: 900 17px Georgia, "Times New Roman", serif;
+  text-anchor: middle;
+}
+
+.mark-branch {
+  fill: none;
+  stroke: #267343;
+  stroke-width: 2;
+  stroke-linecap: round;
+}
+
+.mark-node { fill: #267343; }
 
 .board-nav {
   display: flex;
@@ -612,14 +628,6 @@ body {
 }
 
 .brand { gap: 6px; letter-spacing: 0.08em; color: var(--accent); }
-.brand-mark {
-  width: 25px;
-  height: 25px;
-  border: 1px solid var(--accent);
-  color: var(--accent);
-  font-family: Georgia, serif;
-  font-weight: 900;
-}
 
 .board-nav { gap: 0; }
 .board-nav button {
@@ -807,18 +815,15 @@ textarea { min-height: 84px; }
   letter-spacing: -0.07em;
 }
 
-.home-logotype span {
-  display: inline-grid;
-  place-items: center;
+.home-mark {
   width: 52px;
   height: 52px;
   margin-right: 3px;
-  border: 2px solid currentColor;
-  border-radius: 50%;
-  font-size: 34px;
   vertical-align: 5px;
-  letter-spacing: 0;
 }
+
+.home-mark .mark-outline { stroke-width: 1.6; }
+.home-mark .mark-branch { stroke-width: 1.8; }
 
 .home-masthead > p {
   margin: 7px 0 0;
@@ -1081,10 +1086,9 @@ textarea { min-height: 84px; }
 
 @media (max-width: 440px) {
   .home-logotype { font-size: 52px; }
-  .home-logotype span {
+  .home-mark {
     width: 44px;
     height: 44px;
-    font-size: 28px;
   }
 
   .home-recent { display: block; }

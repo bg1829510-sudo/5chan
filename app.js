@@ -171,7 +171,18 @@ function renderHome() {
   app.innerHTML = `
     <section class="home-index">
       <header class="home-masthead">
-        <div class="home-logotype"><span>5</span> chan</div>
+        <div class="home-logotype">
+          <svg class="home-mark" viewBox="0 0 40 40" aria-hidden="true" focusable="false">
+            <path class="mark-outline" d="M20 3.5c-9.1 0-16.5 5.8-16.5 13 0 4.2 2.5 7.8 6.5 10.1L7.5 33l8.2-4.1c1.4.4 2.8.6 4.3.6 9.1 0 16.5-5.8 16.5-13S29.1 3.5 20 3.5Z" />
+            <text class="mark-five" x="15" y="23.8">5</text>
+            <path class="mark-branch" d="M25 11.5v17m0-11h7" />
+            <circle class="mark-node" cx="25" cy="11.5" r="1.7" />
+            <circle class="mark-node" cx="25" cy="17.5" r="1.7" />
+            <circle class="mark-node" cx="25" cy="28.5" r="1.7" />
+            <circle class="mark-node" cx="32" cy="17.5" r="1.7" />
+          </svg>
+          chan
+        </div>
         <p>AN ANONYMOUS IMAGEBOARD</p>
         <div class="home-rule"></div>
         <p class="home-intro">Pick a board. Start a thread. Speak freely.</p>
