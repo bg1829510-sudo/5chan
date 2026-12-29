@@ -997,3 +997,110 @@ textarea { min-height: 84px; }
   font-size: 10px;
 }
 
+/* Classic imageboard layout with 5chan's own branding and palette. */
+.topbar {
+  min-height: 40px;
+  padding-right: max(12px, calc((100vw - 1120px) / 2));
+  padding-left: max(12px, calc((100vw - 1120px) / 2));
+  background: var(--surface);
+}
+
+.brand { flex-shrink: 0; }
+.board-nav { min-width: 0; }
+.board-nav button { font: bold 12px Arial, Helvetica, sans-serif; }
+.board-nav button:hover,
+.directory-board button:hover,
+.recent-board:hover,
+.post-actions button:hover,
+.text-button:hover {
+  color: var(--accent-dark);
+}
+
+.home-index { max-width: 1000px; }
+.home-masthead { padding-top: 24px; }
+.home-logotype { font-size: 64px; }
+.about-5chan {
+  max-width: 740px;
+  border-width: 1px 0;
+  background: transparent;
+}
+
+.home-columns {
+  grid-template-columns: minmax(0, 1fr) 250px;
+  gap: 18px;
+}
+
+.home-section-title { background: var(--surface); }
+.directory-section { margin-top: 16px; }
+.directory-board { min-width: 0; }
+.directory-board-info,
+.recent-thread strong,
+.active-board-row > span:nth-of-type(2) {
+  overflow-wrap: anywhere;
+}
+
+.board-page { max-width: 1080px; margin: 0 auto; }
+.board-heading h1 { font-size: 29px; }
+.board-heading .primary-button { flex-shrink: 0; }
+.view-tools { border-bottom: 1px solid var(--line); padding-bottom: 8px; }
+.index-card button { background: var(--highlight); }
+.index-card button:hover { border-color: var(--accent); }
+.post {
+  border: 1px solid var(--line);
+  background: var(--highlight);
+}
+.post.reply-post { border: 1px solid var(--line); }
+.post-header strong:first-child { color: var(--accent); }
+.post-header strong:not(:first-child) { color: #267343; }
+
+@media (max-width: 760px) {
+  .topbar {
+    flex-wrap: wrap;
+    gap: 5px 10px;
+    padding: 6px 10px;
+  }
+
+  .board-nav {
+    order: 3;
+    flex-basis: 100%;
+    padding-bottom: 2px;
+  }
+
+  main { padding: 14px 10px 36px; }
+  .home-columns { grid-template-columns: 1fr; }
+  .home-recent { display: grid; grid-template-columns: 1fr 1fr; gap: 0 12px; }
+  .home-recent .home-section-title { grid-column: 1 / -1; }
+  .home-recent .active-boards { grid-column: 1 / -1; }
+  .directory-boards { grid-template-columns: 1fr; }
+  .board-heading { align-items: center; gap: 10px; }
+  .board-heading h1 { font-size: 24px; }
+  .catalog { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+  .post.reply-post { margin-left: 12px; }
+  .reply-form .composer-footer { flex-wrap: wrap; }
+}
+
+@media (max-width: 440px) {
+  .home-logotype { font-size: 52px; }
+  .home-logotype span {
+    width: 44px;
+    height: 44px;
+    font-size: 28px;
+  }
+
+  .home-recent { display: block; }
+  .board-heading { align-items: flex-start; }
+  .board-heading .primary-button { max-width: 130px; }
+  .view-tools { align-items: flex-start; gap: 8px; flex-direction: column; }
+  .search { width: 100%; }
+  .index-card button { padding: 8px; }
+  .index-card img, .index-card .mini-placeholder {
+    width: 64px;
+    height: 64px;
+    margin-right: 9px;
+  }
+  .post { min-width: 0; width: 100%; }
+  .post-image { max-width: 35vw; }
+  .composer-footer { flex-wrap: wrap; }
+  .file-name { min-width: 100px; }
+}
+
