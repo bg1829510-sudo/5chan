@@ -564,24 +564,6 @@ textarea { min-height: 110px; resize: vertical; }
 .reply-form .composer-footer .primary-button { margin-left: auto; }
 
 .empty { padding: 70px 20px; text-align: center; color: var(--muted); }
-.adult-board-notice {
-  display: flex;
-  gap: 10px;
-  align-items: baseline;
-  margin: 0 0 12px;
-  padding: 8px 10px;
-  border: 1px solid var(--accent);
-  background: var(--highlight);
-  color: var(--text);
-  font-size: 12px;
-}
-.adult-board-notice[hidden] { display: none; }
-.adult-board-notice strong {
-  color: var(--accent);
-  font-family: Georgia, "Times New Roman", serif;
-  white-space: nowrap;
-}
-
 /* A compact, text-first board skin with its own 5chan identity. */
 :root {
   --bg: #f0e2d5;
