@@ -6,10 +6,6 @@ const BOARDS = [
   { id: "mu", name: "Music", description: "Share what you are listening to" },
   { id: "fit", name: "Fitness", description: "Training and healthy habits" },
   { id: "ck", name: "Food & Cooking", description: "Recipes and kitchen experiments" },
-  { id: "goon", name: "Gooning", description: "Adults-only discussion · 18+" },
-  { id: "sex", name: "Sex & Intimacy", description: "Adult relationships and sexual health · 18+" },
-  { id: "furry", name: "Furry", description: "Furry fandom · adults only · 18+" },
-  { id: "clap", name: "Clapping", description: "Adults-only discussion · 18+" },
 ];
 
 const STORAGE_KEY = "nullchan-data-v1";
@@ -121,7 +117,6 @@ function renderHome() {
   const sections = [
     { title: "General", boards: ["g", "x", "news", "backrooms"] },
     { title: "Culture", boards: ["mu", "ck", "fit"] },
-    { title: "Adults only · 18+", boards: ["goon", "sex", "furry", "clap"] },
   ];
   const boardActivity = board => {
     const threads = state.threads.filter(thread => thread.board === board.id);
@@ -159,6 +154,7 @@ function renderHome() {
     .slice(0, 3);
 
   const recent = [...state.threads]
+    .filter(thread => BOARDS.some(board => board.id === thread.board))
     .sort((a, b) => b.createdAt - a.createdAt)
     .slice(0, 8);
 
@@ -239,17 +235,7 @@ function renderHome() {
   });
 }
 
-function confirmAdultBoard(boardId) {
-  if (!["goon", "sex", "furry", "clap"].includes(boardId) || sessionStorage.getItem("5chan-adult-board") === "confirmed") {
-    return true;
-  }
-  if (!confirm("Adults-only board. You must be 18 or older to enter. Continue?")) return false;
-  sessionStorage.setItem("5chan-adult-board", "confirmed");
-  return true;
-}
-
 function openBoard(boardId) {
-  if (!confirmAdultBoard(boardId)) return;
   currentBoard = boardId;
   currentThread = null;
   renderNav();
@@ -263,7 +249,6 @@ function renderBoard() {
   app.replaceChildren(template.content.cloneNode(true));
   app.querySelector(".eyebrow").textContent = `/${board.id}/ ${board.description}`;
   app.querySelector("h1").textContent = board.name;
-  if (board.id === "goon") app.querySelector("#adultBoardNotice").hidden = false;
 
   const composer = app.querySelector("#composer");
   app.querySelector("#newThreadButton").addEventListener("click", () => {
@@ -414,7 +399,6 @@ function openThread(threadId) {
   currentThread = threadId;
   const thread = state.threads.find(item => item.id === threadId);
   if (!thread) return;
-  if (!confirmAdultBoard(thread.board)) return;
 
   const template = document.querySelector("#threadTemplate");
   const app = document.querySelector("#app");
