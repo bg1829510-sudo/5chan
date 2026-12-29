@@ -1,0 +1,140 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>5chan</title>
+    <link rel="stylesheet" href="styles.css" />
+  </head>
+  <body>
+    <header class="topbar">
+      <button class="brand" id="brandButton" aria-label="Open board index">
+        <span class="brand-mark">5</span>
+        <span>5CHAN</span>
+      </button>
+      <nav class="board-nav" id="boardNav" aria-label="Boards"></nav>
+      <button class="messages-button" id="accountButton">Sign in / Register</button>
+      <button class="messages-button" id="messagesButton" aria-label="Open messages">Messages</button>
+      <button class="icon-button" id="themeButton" aria-label="Toggle theme">◐</button>
+    </header>
+
+    <main id="app"></main>
+
+    <dialog class="account-dialog" id="accountDialog">
+      <div class="account-dialog-header">
+        <h2>5chan account</h2>
+        <button class="icon-button" id="closeAccount" aria-label="Close account">×</button>
+      </div>
+      <div id="accountPanel"></div>
+    </dialog>
+
+    <dialog class="messages-dialog" id="messagesDialog">
+      <div class="messages-layout">
+        <aside class="inbox-sidebar">
+          <div class="dialog-header">
+            <h2>Messages</h2>
+            <button class="icon-button" id="closeMessages" aria-label="Close messages">×</button>
+          </div>
+          <div id="authPanel"></div>
+          <div id="peopleList" class="people-list"></div>
+        </aside>
+        <section class="conversation">
+          <div class="conversation-header" id="conversationHeader">
+            Select a person
+          </div>
+          <div class="message-list" id="messageList"></div>
+          <form class="message-form" id="messageForm" hidden>
+            <input name="body" maxlength="2000" required placeholder="Write a message..." />
+            <button class="primary-button" type="submit">Send</button>
+          </form>
+        </section>
+      </div>
+    </dialog>
+
+    <template id="boardTemplate">
+      <section class="board-page">
+        <div class="board-heading">
+          <div>
+            <p class="eyebrow">/ board /</p>
+            <h1></h1>
+          </div>
+          <button class="primary-button" id="newThreadButton">Start a thread</button>
+        </div>
+
+        <div class="adult-board-notice" id="adultBoardNotice" hidden>
+          <strong>18+ board</strong>
+          <span>Adults only. No minors or non-consensual content. Follow applicable laws and community rules.</span>
+        </div>
+
+        <div class="composer" id="composer" hidden>
+          <form id="threadForm">
+            <div class="form-grid">
+              <label>
+                Name
+                <input name="name" maxlength="30" placeholder="Anonymous" />
+              </label>
+              <label>
+                Subject
+                <input name="subject" maxlength="80" placeholder="Optional" />
+              </label>
+            </div>
+            <label>
+              Comment
+              <textarea name="body" maxlength="2000" required placeholder="What do you want to discuss?"></textarea>
+            </label>
+            <div class="composer-footer">
+              <label class="file-button">
+                Add image
+                <input name="image" type="file" accept="image/*" />
+              </label>
+              <span class="file-name" id="threadFileName">No image selected</span>
+              <button class="primary-button" type="submit">Post thread</button>
+            </div>
+          </form>
+        </div>
+
+        <div class="view-tools">
+          <div class="segmented" aria-label="View mode">
+            <button data-view="catalog">Catalog</button>
+            <button class="active" data-view="index">Threads</button>
+          </div>
+          <label class="search">
+            <span>⌕</span>
+            <input id="searchInput" type="search" placeholder="Search threads" />
+          </label>
+        </div>
+
+        <div id="boardContent"></div>
+      </section>
+    </template>
+
+    <template id="threadTemplate">
+      <section class="thread-page">
+        <div class="thread-toolbar">
+          <button class="text-button" id="backButton">← Back to board</button>
+          <button class="icon-button" id="reportThreadButton" title="Report thread">⚑</button>
+        </div>
+        <div id="threadContent"></div>
+        <form class="reply-form" id="replyForm">
+          <label>
+            Comment
+            <textarea name="body" maxlength="2000" required placeholder="Reply..."></textarea>
+          </label>
+          <div class="composer-footer">
+            <label>
+              Name
+              <input name="name" maxlength="30" placeholder="Anonymous" />
+            </label>
+            <label class="file-button">
+              Add image
+              <input name="image" type="file" accept="image/*" />
+            </label>
+            <button class="primary-button" type="submit">Post reply</button>
+          </div>
+        </form>
+      </section>
+    </template>
+
+    <script src="app.js"></script>
+  </body>
+</html>
